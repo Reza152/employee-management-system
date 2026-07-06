@@ -1,0 +1,26 @@
+bodt{
+	background:#f5f7fb;
+}
+
+.card{
+	border:none;
+	border-radius:15px;
+}
+
+.table td,
+.table th{
+	vertical-align:middle;
+}
+
+.navbar{
+	padding:18px;
+}
+
+.btn{
+	border-radius:10px;
+}
+
+.form-control,
+.form-select{
+	border-radius:10px;
+}

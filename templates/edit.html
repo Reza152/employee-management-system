@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning">
+
+        <h3>Edit Employee</h3>
+
+    </div>
+
+<div class="card-body"
+	<form action="/update/{{ employee.id }}" method="POST">
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning">
+
+        <h3>Edit Employee</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form action="/update/{{ employee.id }}" method="POST">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Employee Name</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="name"
+                        value="{{ employee.name }}"
+                        required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Department</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="dept"
+                        value="{{ employee.dept }}"
+                        required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        value="{{ employee.email }}"
+                        required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="phone"
+                        value="{{ employee.phone }}"
+                        required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Status</label>
+
+                    <select
+                        class="form-select"
+                        name="status">
+
+                        <option value="Active"
+                        {% if employee.status == "Active" %}
+                        selected
+                        {% endif %}
+                        >
+                        Active
+                        </option>
+
+                        <option value="Inactive"
+                        {% if employee.status == "Inactive" %}
+                        selected
+                        {% endif %}
+                        >
+                        Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Join Date
+                    </label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="join_date"
+                        value="{{ employee.join_date }}"
+                        required>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <button
+                class="btn btn-success">
+
+                Save Changes
+
+            </button>
+
+            <a
+                href="/"
+                class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
